@@ -5,6 +5,7 @@ import 'react-notion-x/src/styles.css';
 import Header from '@/components/header/header';
 import Provider from '@/components/provider';
 import ScrollUpButton from '@/components/scroll-up-button';
+import GalleryEffects from '@/components/gallery-effects';
 import '@/styles/globals.css';
 import '@/styles/paginate.css';
 
@@ -22,13 +23,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="text-primary bg-primary relative mx-auto mb-20 flex w-full max-w-screen-xl flex-col px-[10vw] md:px-[5vw]">
+      <body className="text-primary bg-primary relative">
         <Provider>
+          <GalleryEffects />
           <Header />
-          <main>{children}</main>
-          <div className="fixed bottom-12 right-10">
-            <ScrollUpButton />
-          </div>
+          <main className="w-full flex-1">{children}</main>
+          <ScrollUpButton />
         </Provider>
       </body>
     </html>
