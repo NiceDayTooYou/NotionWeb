@@ -13,8 +13,8 @@ export default function PostCard({
 }) {
   return (
     <Link href={`/blog/${slug}`}>
-      <article className="mx-auto flex max-w-[25rem] flex-col overflow-hidden rounded-xl shadow-xl shadow-gray-400 transition-all duration-300 hover:scale-[1.05] hover:shadow-2xl dark:shadow-black">
-        <div className="relative h-60">
+      <article className="gallery-card mx-auto flex max-w-[25rem] flex-col overflow-hidden rounded-xl bg-card shadow-md">
+        <div className="gallery-cover relative h-60">
           <Image
             src={cover}
             alt="cover image"
@@ -24,9 +24,17 @@ export default function PostCard({
             blurDataURL={blurUrl}
           />
         </div>
-        <div className="flex h-48 flex-col p-4">
-          <h3 className="line-clamp-2 h-16 text-2xl font-bold">{title}</h3>
-          <time className="mb-4 mt-2 pl-2 text-sm text-gray-400">{date}</time>
+        <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-2xl font-bold leading-tight">{title}</h2>
+            <time className="text-tertiary text-sm">
+              {new Date(date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+          </div>
           <CategoryList categories={categories} />
         </div>
       </article>
