@@ -2,11 +2,21 @@ import { getRecordMap, mapImageUrl } from '@/libs/notion';
 import { Post } from '@/types/post';
 import { getBlurImage } from '@/utils/get-blur-image';
 
+// notion-client 7.x may wrap recordMap entries as { value: { role, value } }
+// instead of the older { value } shape. Unwrap both forms.
+function getValue(entry: any): any {
+  let value = entry?.value ?? entry;
+  if (value && typeof value === 'object' && 'value' in value && 'role' in value) {
+    value = value.value;
+  }
+  return value;
+}
+
 export async function getAllPostsFromNotion() {
   const allPosts: Post[] = [];
   const recordMap = await getRecordMap(process.env.NOTION_DATABASE_ID!);
   const { block, collection } = recordMap;
-  const schema = Object.values(collection)[0].value.schema;
+  const schema = getValue(Object.values(collection)[0]).schema;
   const propertyMap: Record<string, string> = {};
 
   Object.keys(schema).forEach((key) => {
@@ -14,18 +24,19 @@ export async function getAllPostsFromNotion() {
   });
 
   Object.keys(block).forEach((pageId) => {
+    const pageBlock = getValue(block[pageId]);
     if (
-      block[pageId].value.type === 'page' &&
-      block[pageId].value.properties[propertyMap['Slug']]
+      pageBlock?.type === 'page' &&
+      pageBlock.properties?.[propertyMap['Slug']]
     ) {
-      const { properties, last_edited_time } = block[pageId].value;
+      const { properties, last_edited_time } = pageBlock;
 
-      const contents = block[pageId].value.content || [];
-      const dates = contents.map((content) => {
-        return block[content]?.value?.last_edited_time;
+      const contents = pageBlock.content || [];
+      const dates = contents.map((content: string) => {
+        return getValue(block[content])?.last_edited_time;
       });
       dates.push(last_edited_time);
-      dates.sort((a, b) => b - a);
+      dates.sort((a: number, b: number) => b - a);
       const lastEditedAt = dates[0];
 
       const id = pageId;
@@ -43,7 +54,7 @@ export async function getAllPostsFromNotion() {
         categories,
         // Fix 403 error for images.
         // https://github.com/NotionX/react-notion-x/issues/211
-        cover: mapImageUrl(cover, block[pageId].value) || '',
+        cover: mapImageUrl(cover, pageBlock) || '',
         date,
         published,
         lastEditedAt,
