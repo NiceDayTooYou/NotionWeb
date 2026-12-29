@@ -75,3 +75,5 @@ body { font-size: 1.125rem; line-height: 1.65; letter-spacing: 0.01em; }
 h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: 0.01em; }
 header, nav, footer, button, input, select, textarea { font-size: 1.18em; }
 code, pre, 
+kbd, samp { font-family: monospace !important; }
+header a, nav a { font-weight: 700; font-size: 1.35rem; }
