@@ -34,7 +34,7 @@ export async function getAllPostsFromNotion() {
     if (pageBlock?.type !== 'page' || !pageBlock.properties) return;
     const properties = pageBlock.properties;
     const slug = getText(prop(properties, ['slug']));
-    if (!slug) return;
+    if (!slug || slug.startsWith('http')) return;
     const type = getText(prop(properties, ['type']));
     if (type && type !== 'Post' && type !== 'Page') return;
     const status = getText(prop(properties, ['status', 'published']));
