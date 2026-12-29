@@ -72,7 +72,7 @@ const Modal = dynamic(
   }
 );
 
-export function mapImageUrl(url: string, block: Block): string | null {
+export function mapImageUrl(url: string | undefined, block: Block): string | null {
   if (!url) {
     return null;
   }
