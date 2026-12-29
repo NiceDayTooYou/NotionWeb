@@ -119,7 +119,7 @@ export default function HomePage() {
         offset += chars.length;
         const Tag = line.tag;
         return (
-          <Tag key={line.text} {...(line.tag === 'h1' ? { 'data-gallery-title': true } : {})} className={line.className} style={line.color ? { color: line.color } : undefined} aria-label={line.text}>
+          <Tag key={line.text} {...(line.tag === 'h1' ? { 'data-handwriting-title': true } : {})} className={line.className} style={line.color ? { color: line.color } : undefined} aria-label={line.text}>
             {chars.map((ch, i) => {
               const index = startIndex + i;
               const current = Math.floor(progress) === index && !done;
