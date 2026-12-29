@@ -14,11 +14,11 @@ export default function NavLink({
   const isActive = path.split('?')[0] === segment;
 
   return (
-    <Link href={`/${path}`} className={`group ${isActive && 'text-primary'}`}>
+    <Link href={`/${path}`} className={`group ${isActive ? 'text-primary' : 'text-tertiary'}`}>
       {children}
       <span
-        className={`block h-0.5 max-w-0 bg-black transition-all duration-300 group-hover:max-w-full dark:bg-white ${
-          isActive && 'max-w-full'
+        className={`gallery-nav-underline block h-0.5 origin-left scale-x-0 bg-black group-hover:scale-x-100 dark:bg-white ${
+          isActive && 'scale-x-100'
         }`}
       ></span>
     </Link>
