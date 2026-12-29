@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   const iconCN = 'z-10 h-8 w-8 p-[0.4rem]';
 
   return (
-    <div className="relative flex h-10 w-[5.5rem] cursor-pointer items-center justify-between rounded-full border-2 border-solid border-card bg-card px-2">
+    <div className="relative flex h-10 w-[5.5rem] cursor-pointer items-center justify-between rounded-full bg-gradient-to-r from-white px-2 shadow-md shadow-gray-400 dark:from-gray-700 dark:to-customGray-dark dark:shadow-black">
       {mounted && (
         <>
           <BsSun className={`${iconCN} text-white`} onClick={() => setTheme('light')} />
