@@ -2,11 +2,13 @@ import withPlaiceholder from '@plaiceholder/next';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
   experimental: {
     appDir: true,
   },
-
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -18,7 +20,6 @@ const nextConfig = {
       },
     ],
   },
-
   // suppress keyv warning
   webpack: (config, { webpack }) => {
     config.plugins.push(
@@ -27,9 +28,8 @@ const nextConfig = {
         return data;
       })
     );
-
     return config;
   },
 };
 
-export default withPlaiceholder(nextConfig)
+export default withPlaiceholder(nextConfig);
