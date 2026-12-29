@@ -8,6 +8,7 @@ import ScrollUpButton from '@/components/scroll-up-button';
 import GalleryEffects from '@/components/gallery-effects';
 import '@/styles/globals.css';
 import '@/styles/paginate.css';
+import '@/styles/handwriting.css';
 
 export const metadata = {
   title: {
@@ -23,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="text-primary bg-primary relative">
+      <body className="text-primary bg-primary relative flex min-h-screen flex-col overflow-x-hidden">
         <Provider>
           <GalleryEffects />
           <Header />
@@ -34,4 +35,3 @@ export default function RootLayout({
     </html>
   );
 }
-import'@/styles/handwriting.css';
