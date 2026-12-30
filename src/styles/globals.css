@@ -143,3 +143,12 @@ main blockquote,main pre{border-radius:1rem;}
   .gallery-card,main article,.notion-page-content{background:rgba(255,255,255,.88)!important;}
   .dark .gallery-card,.dark main article,.dark .notion-page-content{background:rgba(40,40,52,.92)!important;}
 }
+
+/* glass pill text contrast */
+main button,main a[href*="/blog?"]{color:#3d365e!important;}
+.dark main button,.dark main a[href*="/blog?"]{color:#f5f1ff!important;}
+main input{color:#3d365e;}.dark main input{color:#f5f1ff;}
+
+
+
+
