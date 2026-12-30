@@ -6,7 +6,8 @@ const notion = new NotionAPI({
   userTimeZone: 'Asia/Shanghai',
   ofetchOptions: {
     headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      'User-Agent':
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     },
   },
 });
@@ -27,20 +28,24 @@ function normalizeRecordMap(recordMap: any) {
 
 async function getPageWithRetry(id: string) {
   let lastError: any;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 10; attempt++) {
     try {
       const recordMap: any = await notion.getPage(id, { fetchMissingBlocks: true, fetchCollections: true, signFileUrls: false });
+      if (!recordMap?.block || !Object.keys(recordMap.block).length) throw new Error('empty recordMap from Notion');
       return normalizeRecordMap(recordMap);
     } catch (e) {
       lastError = e;
-      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+      console.warn(`[notion] getPage ${id} attempt ${attempt + 1} failed`, e);
+      await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)));
     }
   }
   throw lastError;
 }
 
+const cache = new Map<string, Promise<any>>();
 export function getRecordMap(id: string) {
-  return getPageWithRetry(id);
+  if (!cache.has(id)) cache.set(id, getPageWithRetry(id));
+  return cache.get(id)!;
 }
 
 export function mapImageUrl(url: string | undefined, block: Block): string | null {
