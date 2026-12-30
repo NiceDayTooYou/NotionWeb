@@ -4,6 +4,7 @@ import withPlaiceholder from '@plaiceholder/next';
 const nextConfig = {
   output: 'export',
   trailingSlash: false,
+  staticPageGenerationTimeout: 300,
   experimental: {
     appDir: true,
   },
