@@ -33,3 +33,4 @@ const nextConfig = {
 };
 
 export default withPlaiceholder(nextConfig);
+nextConfig.staticPageGenerationTimeout = 300;
