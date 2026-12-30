@@ -20,7 +20,7 @@ function getDate(prop: any): string {
 
 export async function getAllPostsFromNotion() {
   const allPosts: Post[] = [];
-  const recordMap: any = await getRecordMap(process.env.NOTION_DATABASE_ID!).catch(()=>null);
+  const recordMap: any = await getRecordMap('d89e0a453b474db2a835e6cc8972fecb').catch(()=>null);
   if (!recordMap) return [];
   const { block, collection } = recordMap;
   const schema = getValue(Object.values(collection)[0]).schema;
