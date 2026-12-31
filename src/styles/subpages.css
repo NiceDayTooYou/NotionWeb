@@ -1,0 +1,372 @@
+/* Subpage Liquid Glass chrome. Homepage gallery / handwriting / sunflower stay untouched. */
+
+html:has(body.subpage-glass),
+body.subpage-glass {
+  overflow-x: hidden;
+}
+
+body.subpage-glass {
+  --lg-ink: #1c1830;
+  --lg-muted: #4b4663;
+  --lg-line: rgba(255, 255, 255, 0.72);
+  --lg-fallback: rgba(255, 255, 255, 0.62);
+  --lg-fallback-strong: rgba(255, 255, 255, 0.78);
+  color: var(--lg-ink);
+}
+
+html.dark body.subpage-glass {
+  --lg-ink: #f6f3ff;
+  --lg-muted: #c9c3dc;
+  --lg-line: rgba(255, 255, 255, 0.28);
+  --lg-fallback: rgba(36, 36, 48, 0.72);
+  --lg-fallback-strong: rgba(36, 36, 48, 0.86);
+}
+
+body.subpage-glass .subpage-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body.subpage-glass .subpage-blob {
+  position: absolute;
+  border-radius: 999px;
+}
+
+body.subpage-glass .subpage-blob-a {
+  width: min(34rem, 80vw);
+  height: min(26rem, 60vw);
+  left: 0;
+  top: 0;
+  background: radial-gradient(circle, rgba(255, 196, 92, 0.42), transparent 68%);
+}
+
+body.subpage-glass .subpage-blob-b {
+  width: min(30rem, 72vw);
+  height: min(24rem, 56vw);
+  right: 0;
+  top: 4rem;
+  background: radial-gradient(circle, rgba(154, 140, 255, 0.34), transparent 68%);
+}
+
+body.subpage-glass .subpage-blob-c {
+  width: min(28rem, 70vw);
+  height: min(22rem, 54vw);
+  left: 18%;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(110, 196, 232, 0.28), transparent 70%);
+}
+
+body.subpage-glass .subpage-blob-d {
+  width: min(18rem, 46vw);
+  height: min(18rem, 46vw);
+  right: 12%;
+  bottom: 18%;
+  background: radial-gradient(circle, rgba(255, 168, 196, 0.22), transparent 70%);
+}
+
+html.dark body.subpage-glass .subpage-blob-a {
+  background: radial-gradient(circle, rgba(255, 176, 64, 0.18), transparent 68%);
+}
+
+html.dark body.subpage-glass .subpage-blob-b {
+  background: radial-gradient(circle, rgba(130, 112, 255, 0.2), transparent 68%);
+}
+
+html.dark body.subpage-glass .subpage-blob-c {
+  background: radial-gradient(circle, rgba(56, 150, 220, 0.16), transparent 70%);
+}
+
+html.dark body.subpage-glass .subpage-blob-d {
+  background: radial-gradient(circle, rgba(232, 120, 164, 0.12), transparent 70%);
+}
+
+body.subpage-glass nav,
+body.subpage-glass main {
+  padding-left: clamp(1rem, 4vw, 3.5rem);
+  padding-right: clamp(1rem, 4vw, 3.5rem);
+}
+
+body.subpage-glass nav {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 30;
+  margin: 0.75rem clamp(0.75rem, 3vw, 2rem) 0;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-radius: 1.5rem;
+}
+
+body.subpage-glass nav[data-glass-host]:not([data-glass-ready]) {
+  background: var(--lg-fallback);
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 10px 28px rgba(70, 58, 110, 0.12);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+html.dark body.subpage-glass nav[data-glass-host]:not([data-glass-ready]) {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.subpage-glass header a,
+body.subpage-glass nav a,
+body.subpage-glass nav h1 {
+  color: var(--lg-ink);
+}
+
+/* Kit fallback classes use Tailwind v4 syntax; keep a readable CSS look on Tailwind 3. */
+body.subpage-glass [data-glass-host]:not([data-glass-ready]) {
+  color: var(--lg-ink);
+}
+
+body.subpage-glass .glass-card-fallback:not([data-glass-ready]),
+body.subpage-glass .gallery-card[data-glass-host]:not([data-glass-ready]) {
+  background: var(--lg-fallback-strong);
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 16px 36px rgba(70, 58, 110, 0.12);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+body.subpage-glass .glass-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  color: var(--lg-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+body.subpage-glass .glass-control:not([data-glass-ready]) {
+  background: var(--lg-fallback);
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 8px 18px rgba(70, 58, 110, 0.12);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+body.subpage-glass .glass-control[aria-pressed='true'],
+body.subpage-glass .glass-control.is-active {
+  color: #fff;
+  background: rgba(48, 42, 78, 0.78);
+}
+
+html.dark body.subpage-glass .glass-control[aria-pressed='true'],
+html.dark body.subpage-glass .glass-control.is-active {
+  color: #1c1830;
+  background: rgba(246, 243, 255, 0.86);
+}
+
+body.subpage-glass .glass-control:disabled,
+body.subpage-glass .glass-control[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+body.subpage-glass .glass-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(24rem, 100%);
+  min-height: 3rem;
+  border-radius: 999px;
+  color: var(--lg-ink);
+}
+
+body.subpage-glass .glass-search:not([data-glass-ready]) {
+  background: var(--lg-fallback-strong);
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 10px 24px rgba(70, 58, 110, 0.12);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+body.subpage-glass .glass-search input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--lg-ink);
+  outline: none;
+}
+
+body.subpage-glass .glass-search input::placeholder {
+  color: var(--lg-muted);
+  opacity: 1;
+}
+
+body.subpage-glass .article-shell {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  color: var(--lg-ink);
+  overflow-x: hidden;
+}
+
+body.subpage-glass .notion,
+body.subpage-glass .notion-frame,
+body.subpage-glass .notion-page-content {
+  max-width: 100%;
+}
+
+body.subpage-glass .notion img,
+body.subpage-glass .notion-page-content img,
+body.subpage-glass .article-shell img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+body.subpage-glass .article-shell,
+body.subpage-glass .notion-page-content,
+body.subpage-glass .notion-text,
+body.subpage-glass .notion-h1,
+body.subpage-glass .notion-h2,
+body.subpage-glass .notion-h3 {
+  color: var(--lg-ink);
+}
+
+body.subpage-glass .notion-page-content {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.75rem) 0 2rem;
+}
+
+body.subpage-glass .notion-callout,
+body.subpage-glass .notion-quote,
+body.subpage-glass pre,
+body.subpage-glass .notion-code {
+  border-radius: 1rem;
+  border: 1px solid var(--lg-line);
+  background: var(--lg-fallback-strong) !important;
+  color: var(--lg-ink) !important;
+  box-shadow: 0 8px 20px rgba(70, 58, 110, 0.08);
+}
+
+body.subpage-glass .notion-code,
+body.subpage-glass pre,
+body.subpage-glass code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+body.subpage-glass .notion-aside-table-of-contents {
+  border-radius: 1.15rem;
+  border: 1px solid var(--lg-line);
+  background: var(--lg-fallback);
+  color: var(--lg-ink);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+}
+
+body.subpage-glass .notion-table-of-contents-item,
+body.subpage-glass .notion-table-of-contents-item-body {
+  color: var(--lg-muted);
+}
+
+body.subpage-glass .notion-table-of-contents-active-item span {
+  color: #9a3412 !important;
+}
+
+html.dark body.subpage-glass .notion-table-of-contents-active-item span {
+  color: #fdba74 !important;
+}
+
+body.subpage-glass .paginate {
+  gap: 0.55rem;
+}
+
+body.subpage-glass .paginate li {
+  width: auto;
+  min-width: 2.5rem;
+  height: 2.5rem;
+}
+
+body.subpage-glass .paginate li a,
+body.subpage-glass .paginate li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  color: var(--lg-ink);
+  background: var(--lg-fallback);
+  border: 1px solid var(--lg-line);
+}
+
+body.subpage-glass .paginate .selected a,
+body.subpage-glass .paginate .selected span {
+  color: #fff;
+  background: rgba(48, 42, 78, 0.82);
+  border-color: transparent;
+}
+
+html.dark body.subpage-glass .paginate .selected a,
+html.dark body.subpage-glass .paginate .selected span {
+  color: #1c1830;
+  background: rgba(246, 243, 255, 0.9);
+}
+
+body.subpage-glass .scroll-up-glass {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  color: var(--lg-ink);
+}
+
+@media (min-width: 768px) {
+  body.subpage-glass .scroll-up-glass {
+    right: 2rem;
+    bottom: 2rem;
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+body.subpage-glass .scroll-up-glass:not([data-glass-ready]) {
+  background: var(--lg-fallback-strong);
+  border: 1px solid var(--lg-line);
+  box-shadow: 0 10px 24px rgba(70, 58, 110, 0.16);
+}
+
+@media (max-width: 640px) {
+  body.subpage-glass nav {
+    top: 0.5rem;
+    margin-left: 0.6rem;
+    margin-right: 0.6rem;
+    border-radius: 1.2rem;
+  }
+
+  body.subpage-glass .glass-search {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.subpage-glass .gallery-card,
+  body.subpage-glass .glass-control {
+    transition: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.subpage-glass [data-glass-host]:not([data-glass-ready]),
+  body.subpage-glass .notion-callout,
+  body.subpage-glass pre {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  html.dark body.subpage-glass [data-glass-host]:not([data-glass-ready]),
+  html.dark body.subpage-glass .notion-callout,
+  html.dark body.subpage-glass pre {
+    background: rgba(32, 32, 42, 0.96) !important;
+  }
+}

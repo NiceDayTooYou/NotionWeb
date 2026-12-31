@@ -3,6 +3,7 @@
 import { useRecoilState } from 'recoil';
 
 import Category from '@/components/filter/category';
+import { GlassControl } from '@/components/glass-host';
 import { categoriesState } from '@/states/categories';
 
 export default function CategoryFilter({
@@ -22,19 +23,17 @@ export default function CategoryFilter({
 
   return (
     <div className="flex flex-col items-center space-y-4 md:items-start">
-      <div className="flex items-center">
+      <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-xl font-bold">Search by topics</h2>
-        <button
+        <GlassControl
           onClick={handleClearAll}
-          className={`relative -right-10 text-xs ${
-            !clearAllActive &&
-            'pointer-events-none text-gray-300 dark:text-gray-600'
-          }`}
+          disabled={!clearAllActive}
+          className="glass-control text-sm"
         >
           Clear All
-        </button>
+        </GlassControl>
       </div>
-      <div className="flex min-h-[56px] w-[90vw] max-w-[36rem] flex-wrap justify-start gap-y-[0.3rem]">
+      <div className="flex min-h-[56px] w-full max-w-[36rem] flex-wrap justify-start gap-2">
         {allCategories.map((category) => (
           <Category key={category} category={category} />
         ))}

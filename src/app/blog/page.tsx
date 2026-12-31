@@ -20,12 +20,12 @@ export default async function BlogPage() {
   ).sort();
 
   return (
-    <>
-      <section className="mb-16 mt-0 space-y-8 md:mt-20">
+    <div className="mx-auto w-full max-w-6xl pb-16">
+      <section className="mb-12 mt-6 space-y-8 md:mt-10">
         <SearchBar />
         <CategoryFilter allCategories={allCategories} />
       </section>
       <PostsGrid allPosts={allPosts} />
-    </>
+    </div>
   );
 }

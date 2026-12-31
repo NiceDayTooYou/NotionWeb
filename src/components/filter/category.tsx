@@ -2,9 +2,9 @@
 
 import { useRecoilState, useSetRecoilState } from 'recoil';
 
+import { GlassLayer } from '@/components/liquid-glass/glass-layer';
 import { categoriesState } from '@/states/categories';
 import { pageState } from '@/states/page';
-import { isTouchDevice } from '@/utils/is-touch-device';
 
 export default function Category({ category }: { category: string }) {
   const [categories, setCategories] = useRecoilState(categoriesState);
@@ -34,15 +34,14 @@ export default function Category({ category }: { category: string }) {
 
   return (
     <button
+      type="button"
+      data-glass-host=""
+      aria-pressed={checked}
+      disabled={!active}
       onClick={handleCategoryClick(category)}
-      className={`my-2 mr-6 cursor-pointer rounded-full px-6 py-2 ring-red-500 transition-all duration-300 hover:ring-offset-4 dark:ring-offset-customGray-dark ${
-        checked
-          ? 'bg-black text-white ring-[3px] ring-offset-4 dark:bg-white dark:text-black'
-          : 'bg-secondary'
-      } ${!active && 'pointer-events-none opacity-25'} ${
-        active && !isTouchDevice() && 'hover:ring-[3px]'
-      }`}
+      className={`glass-control ${checked ? 'is-active' : ''}`}
     >
+      <GlassLayer surface="hybrid" swell={active} pull={false} />
       {category}
     </button>
   );

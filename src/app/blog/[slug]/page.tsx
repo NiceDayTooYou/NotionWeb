@@ -44,25 +44,32 @@ export default async function PostPage({
   const recordMap = await getRecordMap(post.id);
 
   return (
-    <>
+    <div className="article-shell pb-16">
+      <p className="mb-4 mt-4">
+        <Link href="/blog" className="text-base font-bold underline-offset-4 hover:underline">
+          ← Back to list
+        </Link>
+      </p>
       <article
         data-revalidated-at={new Date().getTime()}
-        className="mt-4 flex flex-col items-center md:mt-20"
+        className="mt-2 flex flex-col items-center"
       >
-        <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
-          <Image
-            src={post.cover}
-            alt="cover"
-            fill
-            style={{ objectFit: 'contain' }}
-            placeholder="blur"
-            blurDataURL={post.blurUrl}
-          />
-        </div>
+        {post.cover ? (
+          <div className="relative mb-6 aspect-[3/2] w-full max-w-[900px] overflow-hidden rounded-[1.4rem]">
+            <Image
+              src={post.cover}
+              alt=""
+              fill
+              style={{ objectFit: 'contain' }}
+              placeholder={post.blurUrl ? 'blur' : 'empty'}
+              blurDataURL={post.blurUrl || undefined}
+            />
+          </div>
+        ) : null}
         <NotionPage post={post} recordMap={recordMap} />
       </article>
       <RelatedPosts posts={relatedPosts} />
-    </>
+    </div>
   );
 }
 

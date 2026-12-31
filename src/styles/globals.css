@@ -65,7 +65,7 @@ button {
 .gallery-word{opacity:1;transform:none;filter:none;animation:none}
 }
 .gallery-word{filter:none}
-@keyframesgallery-word-in{to{opacity:1;transform:translateY(0)}}
+@keyframes gallery-word-in{to{opacity:1;transform:translateY(0)}}
 
 /* Handwriting everywhere (preview) */
 body, body *:not(code):not(pre):not(kbd):not(samp) {
