@@ -6,6 +6,7 @@ import { BsSearch } from 'react-icons/bs';
 import { IoMdClose } from 'react-icons/io';
 import { useRecoilState } from 'recoil';
 
+import { GlassLayer } from '@/components/liquid-glass/glass-layer';
 import useFocus from '@/hooks/use-focus';
 import useHover from '@/hooks/use-hover';
 import { queryState } from '@/states/query';
@@ -26,24 +27,29 @@ export default function SearchBar() {
   return (
     <div
       ref={hoverRef}
-      className="relative mx-auto w-[80%] max-w-[24rem] md:mx-0"
+      data-glass-host=""
+      className="glass-search relative mx-auto w-full max-w-[24rem] md:mx-0"
     >
-      <BsSearch className=" absolute left-6 flex h-full items-center text-xl text-gray-400" />
+      <GlassLayer surface="frosted" swell={false} pull={false} />
+      <BsSearch className="pointer-events-none absolute left-5 text-lg opacity-60" />
       {query && (isHovering || isFocusing) && (
-        <IoMdClose
+        <button
+          type="button"
+          aria-label="Clear search"
           onClick={handleInputClear}
-          className="absolute right-6 flex h-full items-center text-xl"
-        />
+          className="absolute right-4 flex h-8 w-8 items-center justify-center rounded-full"
+        >
+          <IoMdClose className="text-lg" />
+        </button>
       )}
       <input
         ref={focusRef}
         type="text"
         placeholder="Search posts"
+        aria-label="Search posts"
         onChange={handleInputChange}
         value={query}
-        className={`w-full rounded-full border-[2px] border-gray-300 py-4 pl-14 pr-12 text-xl font-medium hover:border-red-500 focus:border-red-500 focus:bg-customGray-base focus:outline-none dark:border-gray-400 dark:bg-customGray-dark dark:focus:bg-customGray-light ${
-          isHovering && 'border-red-500'
-        }`}
+        className="w-full rounded-full py-3 pl-12 pr-12 text-lg font-medium"
       />
     </div>
   );

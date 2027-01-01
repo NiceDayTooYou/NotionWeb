@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { GlassControl } from '@/components/glass-host';
 import PostCard from '@/components/posts/post-card';
 import { Post } from '@/types/post';
 
@@ -20,27 +21,22 @@ export default function RelatedPosts({ posts }: { posts: Post[] }) {
   }
 
   return (
-    <section className="mt-10 flex flex-col">
-      <h1 className="text-3xl font-bold">Related Posts</h1>
-      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+    <section className="mt-10 flex flex-col gap-6">
+      <h2 className="text-3xl font-bold">Related Posts</h2>
+      <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
         {posts.slice(0, numPosts).map((post) => (
-          <div
-            key={post.slug}
-            className="scale-[0.8] transition-all duration-300 hover:scale-[0.85]"
-          >
-            <li key={post.slug}>
-              <PostCard post={post} />
-            </li>
-          </div>
+          <li key={post.slug}>
+            <PostCard post={post} />
+          </li>
         ))}
       </ul>
       {numPosts < posts.length && (
-        <button
+        <GlassControl
           onClick={handleLoadMore}
-          className="mt-10 self-center rounded-3xl bg-red-500 px-8 py-2 text-white opacity-70 transition-all duration-300 hover:scale-110 hover:opacity-100"
+          className="glass-control mt-4 self-center"
         >
           Load More
-        </button>
+        </GlassControl>
       )}
     </section>
   );

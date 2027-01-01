@@ -1,16 +1,27 @@
-import Link from 'next/link';
+'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import { GlassLayer } from '@/components/liquid-glass/glass-layer';
 import NavLink from '@/components/header/nav-link';
 import ThemeToggle from '@/components/theme-toggle';
 
 const NAV_ITEMS = [
   { path: 'blog', name: 'Serendipity' },
-  { path: 'about', name: 'About', url: 'https://two.199681.xyz' }, // 添加 url 属性
+  { path: 'about', name: 'About', url: 'https://two.199681.xyz' },
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const glass = pathname !== '/';
+
   return (
-    <nav className="flex flex-col justify-between py-12 md:flex-row">
+    <nav
+      {...(glass ? { 'data-glass-host': '' } : {})}
+      className="flex flex-col justify-between py-12 md:flex-row"
+    >
+      {glass ? <GlassLayer surface="frosted" swell={false} pull={false} floating /> : null}
       <Link href="/" className="self-start md:self-auto">
         <h1 className="text-3xl font-bold">Li Yong</h1>
       </Link>
@@ -21,7 +32,6 @@ export default function Header() {
               key={item.path}
               className="text-secondary hover:text-primary whitespace-nowrap py-2 text-lg font-medium transition-all duration-300"
             >
-              {/* Check if the item has a URL, if yes, use an external link */}
               {item.url ? (
                 <a href={item.url} target="_blank" rel="noopener noreferrer">
                   {item.name}
@@ -32,7 +42,7 @@ export default function Header() {
             </li>
           ))}
         </ul>
-        <div className="absolute right-[10vw] top-12 md:static">
+        <div className={glass ? 'absolute right-4 top-4 md:static' : 'absolute right-[10vw] top-12 md:static'}>
           <ThemeToggle />
         </div>
       </div>

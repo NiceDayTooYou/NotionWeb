@@ -1,10 +1,10 @@
 export default function CategoryList({ categories }: { categories: string[] }) {
   return (
-    <div className="flex space-x-2">
+    <div className="flex flex-wrap gap-2">
       {categories.map((category) => (
         <span
           key={category}
-          className="bg-secondary rounded-full px-4 py-2 text-sm"
+          className="rounded-full border border-white/50 bg-white/45 px-3 py-1 text-sm dark:border-white/20 dark:bg-white/10"
         >
           {category}
         </span>
