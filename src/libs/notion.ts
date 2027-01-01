@@ -49,9 +49,11 @@ export function mapImageUrl(url: string | undefined, block: Block): string | nul
   if (url.startsWith('https://images.unsplash.com')) return url;
   try {
     const u = new URL(url);
-    if (u.pathname.startsWith('/secure.notion-static.com') && u.hostname.endsWith('.amazonaws.com')) {
-      if (u.searchParams.has('X-Amz-Credential') && u.searchParams.has('X-Amz-Signature') && u.searchParams.has('X-Amz-Algorithm')) return url;
-    }
+    const notionFileHost =
+      u.hostname.endsWith('.amazonaws.com') ||
+      u.hostname === 'prod-files-secure.s3.us-west-2.amazonaws.com' ||
+      u.hostname.endsWith('.notion-static.com');
+    if (notionFileHost && u.searchParams.has('X-Amz-Signature')) return url;
   } catch {}
   if (url.startsWith('/images')) url = `https://www.notion.so${url}`;
   url = `https://www.notion.so${url.startsWith('/image') ? url : `/image/${encodeURIComponent(url)}`}`;

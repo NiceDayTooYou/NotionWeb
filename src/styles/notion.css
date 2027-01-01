@@ -32,4 +32,16 @@
 
 .notion-page-content img{
     position: static !important;
+    max-width: 100%;
+    height: auto;
+}
+
+.notion-bookmark-image,
+.notion-bookmark-image-wrapper img {
+    object-fit: cover;
+}
+
+.notion-bookmark img[data-broken-image='true'],
+.notion-asset-wrapper img[data-broken-image='true'] {
+    display: none !important;
 }

@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import CoverImage from '@/components/cover-image';
 import NotionPage from '@/components/notion-page';
 import RelatedPosts from '@/components/posts/related-posts';
 import { getRecordMap } from '@/libs/notion';
@@ -56,13 +56,11 @@ export default async function PostPage({
       >
         {post.cover ? (
           <div className="relative mb-6 aspect-[3/2] w-full max-w-[900px] overflow-hidden rounded-[1.4rem]">
-            <Image
+            <CoverImage
               src={post.cover}
               alt=""
-              fill
-              style={{ objectFit: 'contain' }}
-              placeholder={post.blurUrl ? 'blur' : 'empty'}
-              blurDataURL={post.blurUrl || undefined}
+              blurUrl={post.blurUrl}
+              fit="contain"
             />
           </div>
         ) : null}

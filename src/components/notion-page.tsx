@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
+import { useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { Block, ExtendedRecordMap } from 'notion-types';
 import { NotionRenderer } from 'react-notion-x';
@@ -21,6 +22,18 @@ export default function NotionPage({
 }) {
   const { theme } = useTheme();
   const mounted = useMounted();
+
+  useEffect(() => {
+    const hideBrokenImage = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      if (!target.closest('.notion, .notion-page, .article-shell')) return;
+      target.style.display = 'none';
+      target.setAttribute('data-broken-image', 'true');
+    };
+    document.addEventListener('error', hideBrokenImage, true);
+    return () => document.removeEventListener('error', hideBrokenImage, true);
+  }, []);
 
   return (
     <NotionRenderer
@@ -88,19 +101,12 @@ export function mapImageUrl(url: string | undefined, block: Block): string | nul
 
   try {
     const u = new URL(url);
+    const notionFileHost =
+      u.hostname.endsWith('.amazonaws.com') ||
+      u.hostname.endsWith('.notion-static.com');
 
-    if (
-      u.pathname.startsWith('/secure.notion-static.com') &&
-      u.hostname.endsWith('.amazonaws.com')
-    ) {
-      if (
-        u.searchParams.has('X-Amz-Credential') &&
-        u.searchParams.has('X-Amz-Signature') &&
-        u.searchParams.has('X-Amz-Algorithm')
-      ) {
-        // if the URL is already signed, then use it as-is
-        return url;
-      }
+    if (notionFileHost && u.searchParams.has('X-Amz-Signature')) {
+      return url;
     }
   } catch {
     // ignore invalid urls
